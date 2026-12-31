@@ -5,12 +5,12 @@ The business case needs a few numbers that no agency publishes. Each one below i
 | Input | Cautious | Central | Favorable |
 |---|---|---|---|
 | Units going to homes that had none | 29% | 57% | 100% |
-| Units going to homes with someone aged 60+, found from records | 42% | 67% | 92% |
+| Units going to homes with someone aged 60+, found from records | 37% | 64% | 92% |
 | Cost to find one household from records | $197 | $82 | $28 |
 | Heat deaths aged 60+ | 75% | 82% | 89% |
 | Units used when needed | 66% | 86% | 89% |
 
-Units going to homes with someone aged 60+ today, options A and B: 42% in every case.
+Units going to homes with someone aged 60+ today, options A and B: 37% in every case.
 
 ## Units going to homes that had none
 
@@ -21,9 +21,9 @@ Units going to homes with someone aged 60+ today, options A and B: 42% in every 
 
 ## Units going to homes with someone aged 60 or over
 
-- **Today, 42%.** The share of New York State households on federal energy aid with a member aged 60+ ([state profile, 2023](https://liheappm.acf.gov/sites/default/files/private/congress/profiles/2023/FY2023NewYorkProfile-508Compliant.pdf)).
-- **Found from records, 67%.** The city's 2020 program reached 92% by limiting it to that age group and enrolling mainly from benefit programs. State aid must also serve young children and people with medical needs, so the central case goes only halfway from 42% to 92%. The cautious case assumes no gain at all.
-- **Weak point.** The 42% covers heating aid too. The share for cooling aid alone could be higher. If options A and B already reached 67%, option A would cost $8.1 million per death avoided and option D would still rank first at $6.9 million.
+- **Today, 37%.** The share of New York State households on federal cooling aid with a member aged 60+, fiscal year 2022 (36.8% of 23,520 households, [LIHEAP Report to Congress, Table III-8b](https://acf.gov/sites/default/files/documents/ocs/RPT_LIHEAP_RTC09TblHHByVulnerability_FY2022-compliant.pdf)).
+- **Found from records, 64%.** The city's 2020 program reached 92% by limiting it to that age group and enrolling mainly from benefit programs. State aid must also serve young children and people with medical needs, so the central case goes only halfway from 37% to 92%. The cautious case assumes no gain at all.
+- **Weak point.** The 37% is one year and covers the whole state. The share may differ by year and in the city. If options A and B already reached 64%, option A would cost $8.5 million per death avoided and option D would still rank first at $7.1 million.
 
 ## Cost to find one household from records
 

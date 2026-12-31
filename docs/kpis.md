@@ -17,8 +17,8 @@
 | Measure | Baseline | Target | Why this level | Source |
 |---|---|---|---|---|
 | Units running by June 1 | Not published | 90% of the year's units | The option depends on it | Program records |
-| Share of units going to homes with none | Not published | At least 57%; **stop and redesign below 28%** | 57% is what the city's 2020 program reached; 28% is break-even in the model | One question at installation |
-| Share of units to homes with someone 60+ | 42% on all energy aid statewide | 67% | Central value for option D. The city's 2020 program reached 92% | Program records |
+| Share of units going to homes with none | Not published | At least 57%; **stop and redesign below 29%** | 57% is what the city's 2020 program reached; 29% is break-even in the model | One question at installation |
+| Share of units to homes with someone 60+ | 37% statewide (2022) | 64% | Central value for option D. The city's 2020 program reached 92% | Program records |
 | Protection gap (visits after aid closes, below 95 °F) | 33% over five summers | Below 10% | Shows if the calendar is mended. It cannot show that aid works | Public daily data |
 | Aided homes that limit use because of cost | 14% of adults citywide | Below 5% | Shows who should get the bill credit | Phone survey in August |
 | Opt-in under the 2030 law | City expects 48% | Track monthly from March 2028 | Each 10 points is about 25,700 homes | HPD |
@@ -27,4 +27,4 @@ Emergency visits by district are not used as a target. With about eight a year p
 
 ## How to learn whether it works
 
-There will be more eligible older homes (about 96,000) than units aimed at them (about 43,000). **Drawing the order of offers at random is fair, and it creates a comparison group.** Match both groups to hospital and emergency records after each summer. With tens of thousands of homes this can detect changes in illness; deaths are too rare for a clear answer in one or two summers, so report them but do not judge the program on them.
+There will be more eligible older homes (about 96,000) than units aimed at them (about 41,000). **Drawing the order of offers at random is fair, and it creates a comparison group.** Match both groups to hospital and emergency records after each summer. With tens of thousands of homes this can detect changes in illness; deaths are too rare for a clear answer in one or two summers, so report them but do not judge the program on them.

@@ -1,16 +1,16 @@
 option,scenario,units,protected_summers,cost,deaths_avoided,cost_per_death
-A. Stay at the 2026 level,Cautious,31560,54209.337,26826000,0.1143,234711227.7336
-A. Stay at the 2026 level,Central,31560,54209.337,25248000,2.133,11836889.2074
-A. Stay at the 2026 level,Favorable,31560,54209.337,23449080,21.9495,1068319.0002
-"B. Fund 2024 demand, open to August 31",Cautious,63675,84302.2294,54123750,0.1777,304509509.9926
-"B. Fund 2024 demand, open to August 31",Central,63675,84302.2294,50940000,3.3171,15356936.126
-"B. Fund 2024 demand, open to August 31",Favorable,63675,84302.2294,47310525,34.1342,1386015.0553
-"C. B, but found from records and in place by June 1",Cautious,63675,121651.1099,66667725,0.2565,259927123.3156
-"C. B, but found from records and in place by June 1",Central,63675,121651.1099,56161350,6.9586,8070798.3856
+A. Stay at the 2026 level,Cautious,31560,54209.337,26826000,0.1049,255705049.4276
+A. Stay at the 2026 level,Central,31560,54209.337,25248000,1.9317,13070480.5606
+A. Stay at the 2026 level,Favorable,31560,54209.337,23449080,19.619,1195224.4948
+"B. Fund 2024 demand, open to August 31",Cautious,63675,84302.2294,54123750,0.1631,331746461.6231
+"B. Fund 2024 demand, open to August 31",Central,63675,84302.2294,50940000,3.004,16957372.1262
+"B. Fund 2024 demand, open to August 31",Favorable,63675,84302.2294,47310525,30.5099,1550659.6287
+"C. B, but found from records and in place by June 1",Cautious,63675,121651.1099,66667725,0.2354,283176388.9473
+"C. B, but found from records and in place by June 1",Central,63675,121651.1099,56161350,6.698,8384851.7114
 "C. B, but found from records and in place by June 1",Favorable,63675,121651.1099,49093425,99.5449,493178.799
-"D. C, with 2029 units moved up to 2028",Cautious,63675,142876.1099,66667725,0.3012,221313577.6723
-"D. C, with 2029 units moved up to 2028",Central,63675,142876.1099,56161350,8.1727,6871838.7008
+"D. C, with 2029 units moved up to 2028",Cautious,63675,142876.1099,66667725,0.2765,241109042.2224
+"D. C, with 2029 units moved up to 2028",Central,63675,142876.1099,56161350,7.8666,7139237.748
 "D. C, with 2029 units moved up to 2028",Favorable,63675,142876.1099,49093425,116.9129,419914.4862
-"E. D, plus a $300 summer bill credit",Cautious,63675,142876.1099,111240225,0.4564,243723955.4229
-"E. D, plus a $300 summer bill credit",Central,63675,142876.1099,100733850,9.5031,10600083.8879
+"E. D, plus a $300 summer bill credit",Cautious,63675,142876.1099,111240225,0.4189,265523923.4606
+"E. D, plus a $300 summer bill credit",Central,63675,142876.1099,100733850,9.1472,11012557.5293
 "E. D, plus a $300 summer bill credit",Favorable,63675,142876.1099,93665925,131.3628,713032.2259

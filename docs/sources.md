@@ -36,7 +36,6 @@ Inputs with no direct count are worked out in [assumptions.md](assumptions.md).
 
 ## Still open
 
-- **Who receives cooling aid.** Federal reports list the share of New York's cooling recipients with a member aged 60 or over, but the site blocks automated downloads. The model uses the share for all energy aid (42%) until that table is checked.
 - **2026 cooling budget.** Press reports say about $15 million. I found no government document, so the business case treats it as low confidence.
 - **2024 state deliveries.** The state expected 27,000 households; a news report puts the actual number at 23,104.
 - **End date of the Essential Plan program in 2026.** The city's page says July 6, an insurer's page says August 31. I use July 6.

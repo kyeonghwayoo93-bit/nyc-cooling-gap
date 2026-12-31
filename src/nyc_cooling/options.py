@@ -23,7 +23,7 @@ def _evidence() -> dict:
     e = pd.read_csv(config.ROOT / "data" / "reference" / "input_evidence.csv").set_index("key").value
     prices = e.cpi_2026 / e.cpi_2016
     letter, helped = e.enrolled_letter - e.enrolled_no_outreach, e.enrolled_letter_and_help - e.enrolled_no_outreach
-    today, precedent = e.ny_energy_aid_older_member, e.getcool_aged_60
+    today, precedent = e.ny_cooling_aid_older_member, e.getcool_aged_60
     return {
         "use": (round(1 - e.no_use_for_cost_rent_stabilized, 2), 0.86, e.use_among_aided_high),
         "additional": (e.low_income_area_no_ac, e.getcool_no_ac_before, e.getcool_all_without_working_ac),
@@ -56,7 +56,7 @@ INPUTS = {
                      "New York City deaths in 2023 by age, without accidents, violence and nursing homes. Assumes heat raises "
                      "deaths at the same rate at every age. Range: how many of those aged 55 to 64 are 60 or over"),
     "older_today": (*EVIDENCE["older_today"], "share of units, options A and B", "medium",
-                    "42% of New York households on federal energy aid have a member aged 60+ (2023, heating included)"),
+                    "37% of New York households on federal cooling aid had a member aged 60+ (fiscal year 2022)"),
     "older_records": (*EVIDENCE["older_records"], "share of units, options C to E", "medium",
                       "Favorable: 92%, reached by the city's 2020 program, which enrolled largely from benefit records. "
                       "Cautious: no better than today. Central: halfway between"),

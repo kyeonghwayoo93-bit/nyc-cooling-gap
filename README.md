@@ -1,16 +1,74 @@
 # Not Where, but When: New York's Cooling Gap Before 2030
 
-> **Work in progress.** Steps 1 to 4 of 6 are complete: model audit, data layer, analysis and business case.
+English | [한국어](README.ko.md)
 
-This project builds on my master's final project (Hult International Business School, 2025, team of five). The question, data pipeline, analysis and recommendations in this repository are my own independent extension.
+**New York City's main cooling aid program closes before most of the harm from heat arrives.** Over the last five summers, 66% of heat-related emergency visits came after it had closed. From June 2030, landlords must provide cooling to tenants who ask. This project works out how to spend cooling aid in the three summers before that.
 
-- [Why a 0.95 model could not support a decision](docs/model_audit.md)
-- [Audit notebook](notebooks/01_model_audit.ipynb)
-- [What to do in the three summers before the law](docs/business_case.md), with an [Excel model](model/bridge_business_case.xlsx)
-- [When protection ends, and who is missed](docs/findings.md)
-- [Stakeholders and measures](docs/kpis.md)
-- [Sources, definitions and open points](docs/sources.md)
-- [Ideas I tested and dropped](docs/dropped_hypotheses.md)
+*This project builds on my master's final project (Hult International Business School, 2025, team of five). The question, data pipeline, analysis and recommendations in this repository are my own independent extension.*
+
+![Daily heat-related emergency visits from 2022 to 2026, split by whether cooling aid was open or closed](figures/two_calendars.png)
+
+## Recommendation
+
+**Find older people without cooling through existing benefit records, have units running by June 1, and put the money into 2027 and 2028.**
+
+- The full plan costs $56 million and avoids about 10 deaths in the central case, against 3 deaths for $25 million at the 2026 level.
+- With no new money, the same approach at the 2026 budget would still avoid about 4.7 deaths, 57% more than today's approach.
+- It gives the most protection per dollar in the cautious, central and favorable scenarios.
+
+**Short on time? Read the [two-page brief (PDF)](brief/executive_brief.pdf).**
+
+## What I found
+
+1. **Aid ends too early.** In 2025 the program closed on the second day of a four-day heat wave that brought 31% of that summer's visits. In 2026 it closed on June 5, and 87% of visits came later.
+2. **Staying open longer is not enough.** A decision can take 30 business days, so a unit requested in a heat wave arrives after it. The first five days at 90 °F or above also bring 1.6 times the visits of later days at the same temperature.
+3. **A risk map misses half the homes.** 52% of homes without air conditioning are outside the city's two highest-risk levels.
+4. **The 2030 law will not close the gap by itself.** The city expects about 123,000 of 257,000 renter households without cooling to ask for it. About 135,000 would remain without.
+
+## Options compared
+
+| Option, summers 2027 to 2029 | Units | Cost | Deaths avoided | Cost per death avoided |
+|---|---:|---:|---:|---:|
+| A. Stay at the 2026 level | 31,560 | $25.2M | 3.0 | $8.4M |
+| B. Fund 2024 demand, open to August 31 | 63,675 | $50.9M | 4.7 | $10.9M |
+| C. Same units as B, found from records, in place by June 1 | 63,675 | $55.7M | 8.9 | $6.3M |
+| **D. Same as C, with 2029 units moved up to 2028** | **63,675** | **$55.7M** | **10.5** | **$5.3M** |
+| E. Same as D, plus a $300 summer bill credit | 63,675 | $100.3M | 12.2 | $8.3M |
+
+Central case, New York City. US agencies treat up to $14.2M per death avoided as worth spending on safety.
+
+**The ranking is firmer than the dollar values.** Option D ranges from $0.6M to $96M per death avoided, and in the cautious case no option meets the benchmark. The [business case](docs/business_case.md) shows which assumptions decide this.
+
+## Why I changed the question
+
+The team project predicted which streets were hottest from satellite images. Our notebook reported R² 0.954, but the file we submitted scored 0.185. My audit found two faults:
+
+- **The test was too easy.** Test points sat a median of 8.6 m from training points. Copying the nearest reading, with no model at all, scored 0.96.
+- **A "distance" feature was really a row number.** It worked in our own test and failed on new data.
+
+With the second fault fixed, the score on the submission points rises to 0.91. About 400 m from any reading it is only 0.18, too weak to choose neighborhoods for funding. So I stopped asking where it is hottest and asked when protection runs out, and for whom. [Read the audit](docs/model_audit.md).
+
+## Explore the work
+
+| To see | Open |
+|---|---|
+| The decision on two pages | [Executive brief](brief/executive_brief.pdf) |
+| Options, break-even points and next steps | [Business case](docs/business_case.md) and [Excel model](model/bridge_business_case.xlsx) with live formulas |
+| Evidence, and what would prove each finding wrong | [Findings](docs/findings.md) |
+| Stakeholders, measures and evaluation design | [Stakeholders and measures](docs/kpis.md) |
+| SQL: staging, analysis tables, quality checks | [`sql/`](sql/) |
+| Step-by-step analysis | [Model audit](notebooks/01_model_audit.ipynb), [when and who](notebooks/02_when_and_who.ipynb), [options and cost](notebooks/03_options_and_cost.ipynb) |
+| Sources, definitions and open points | [Sources](docs/sources.md) |
+| Ideas that did not hold up | [Dropped hypotheses](docs/dropped_hypotheses.md) |
+
+Built with Python, SQL (DuckDB) and Excel.
+
+## Limits
+
+- The visit data shows a mismatch in timing. It does not show that closing aid caused illness or deaths.
+- Emergency visits are suspected cases and include people who fell ill outdoors.
+- Three model inputs are my judgment because I found no public count: the share of units going to homes with none, the share going to people aged 60 or over, and the cost of outreach.
+- The full plan covers about 23% of homes without air conditioning and needs about $30 million more than the 2026 level. That money has not been identified.
 
 ## Run it
 
@@ -21,4 +79,6 @@ python -m nyc_cooling all
 pytest
 ```
 
-The audit needs files from the original student challenge, which I cannot share. Without them that step is skipped, and the tables in `results/audit` stay as published.
+This downloads the public data, then rebuilds the database, tables, charts, Excel model and brief. Open the Excel model once so that it calculates its values.
+
+The model audit needs files from the original student challenge, which I cannot share. Without them that step is skipped, and its published results in `results/audit` stay in place.

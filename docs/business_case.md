@@ -16,11 +16,12 @@
 
 Central case, New York City only. For scale, US agencies treat up to $14.2 million per death avoided as worth spending on safety. Live model: [`bridge_business_case.xlsx`](../model/bridge_business_case.xlsx).
 
-## Three results I did not expect
+## Four results I did not expect
 
 1. **Just keeping the program open longer is the weakest use of money.** An application can take 30 business days to decide, so many of the added units arrive after the heat. Option B costs more per death avoided than doing nothing new.
-2. **Moving money earlier is free protection.** Shifting the 2029 units to 2028 costs nothing and adds 17% to the summers of protection delivered. The city handled 73,000 units in one summer in 2020, so 42,450 in 2028 has a precedent.
-3. **A bill credit works only if it is aimed.** Paid to every aided home it costs $26 million per extra death avoided. Paid only to the 14% who limit use because of cost, it would cost about $4 million.
+2. **The approach matters even with no new money.** Option D scaled down to the 2026 budget would avoid about 4.7 deaths, 57% more than option A. The full plan needs about $30 million more than the 2026 level, and that money has not been identified.
+3. **Moving money earlier is free protection.** Shifting the 2029 units to 2028 costs nothing and adds 17% to the summers of protection delivered. The city handled 73,000 units in one summer in 2020, so 42,450 in 2028 has a precedent.
+4. **A bill credit works only if it is aimed.** Paid to every aided home it costs $26 million per extra death avoided. Paid only to the 14% who limit use because of cost, it would cost about $4 million.
 
 ## Where the answer changes
 

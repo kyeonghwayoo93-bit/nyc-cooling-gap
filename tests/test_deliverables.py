@@ -82,6 +82,16 @@ def test_business_case_quotes_the_same_budget_result():
     assert f"about {equal['deaths_avoided']:.1f} deaths, {equal['more_than_today']:.0%} more" in read("docs/business_case.md")
 
 
+@pytest.mark.parametrize("name", READMES)
+def test_reflection_quotes_the_figures_in_use(name):
+    f = pd.read_csv(config.ROOT / "data" / "reference" / "official_figures.csv").set_index("key").value
+    e = pd.read_csv(config.ROOT / "data" / "reference" / "input_evidence.csv").set_index("key").value
+    text = read(name)
+    assert f"{f.nyc_heap_applications:,.0f}" in text
+    assert f"{f.nyc_heap_applications / f.nyc_heap_approved:.1f}" in text
+    assert f"({e.getcool_no_ac_before:.0%})" in text
+
+
 @pytest.mark.parametrize("name", [*READMES, "docs/business_case.md"])
 def test_full_life_gain_is_quoted(name):
     s = load("options")

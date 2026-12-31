@@ -72,6 +72,14 @@ Built with Python, SQL (DuckDB) and Excel.
 - No public count exists for five model inputs, such as the share of units going to homes with none. I estimated them from close equivalents, mainly the city's 2020 air conditioner program and a randomized trial of outreach. [Assumptions and evidence](docs/assumptions.md) shows each source and its weak point.
 - The full plan covers about 23% of homes without air conditioning and needs about $31 million more than the 2026 level. That money has not been identified.
 
+## What I would do differently
+
+- **Start with the decision.** In the team project we worked on raising a prediction score and never asked what decision it would support. This time I began with who has to decide what, and by when.
+- **Get the real records.** Some key numbers are not public. For the share of units going to homes that had none, I used a survey of a similar city program from 2020 (57%). For the cost of finding people, I used a food aid trial in Pennsylvania. Next time I would ask the city and state for their own records first.
+- **Test whether it can be done.** The plan needs a data agreement in February 2027 and 21,225 units running by June 1, about 1.6 times the households approved in 2024. I would start with a small pilot.
+- **Narrow the range.** The cost per death avoided runs from $0.4M to $241M depending on the assumptions. I trust the ranking more than the dollar values, and I show where the ranking changes.
+- **Talk to people earlier.** I did not interview program staff or residents. I would do that before the analysis, not after it.
+
 ## Run it
 
 ```

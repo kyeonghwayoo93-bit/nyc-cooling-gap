@@ -1,11 +1,12 @@
 # Not Where, but When: New York's Cooling Gap Before 2030
 
-> **Work in progress.** Step 1 of 6, the audit of the original model, is complete.
+> **Work in progress.** Steps 1 and 2 of 6, the model audit and the data layer, are complete.
 
 This project builds on my master's final project (Hult International Business School, 2025, team of five). The question, data pipeline, analysis and recommendations in this repository are my own independent extension.
 
 - [Why a 0.95 model could not support a decision](docs/model_audit.md)
 - [Audit notebook](notebooks/01_model_audit.ipynb)
+- [Sources, definitions and open points](docs/sources.md)
 
 ## Run it
 

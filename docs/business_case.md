@@ -2,7 +2,7 @@
 
 **Decision.** How should New York spend cooling aid in 2027, 2028 and 2029, before landlords must provide cooling in 2030? The aid program is federal money run by the state. The city takes the applications and can add its own funds.
 
-**Recommendation.** Find older people without cooling from existing benefit records, install by June 1, and put the money into 2027 and 2028 rather than spreading it evenly. In the central case this avoids about 8 deaths for $56 million, against 2 deaths for $25 million at the 2026 level. **It gives the most protection per dollar in all three scenarios**, though only narrowly in the cautious one. Whether it also clears the federal benchmark depends mostly on one number, covered below.
+**Recommendation.** Find older people without cooling from existing benefit records, install by June 1, and put the money into 2027 and 2028 rather than spreading it evenly. In the central case this avoids about 8 deaths for $56 million, against 2 deaths for $25 million at the 2026 level. **Counting protection through 2029, it gives the most per dollar in all three scenarios**, though only narrowly in the cautious one. Whether it also clears the federal benchmark depends mostly on one number, covered below.
 
 ![Cost per death avoided](../figures/cost_per_death_avoided.png)
 
@@ -14,13 +14,13 @@
 | **D. C, with 2029 units moved up to 2028** | **63,675** | **$56.2M** | **7.9** | **$7.1M** |
 | E. D, plus a $300 summer bill credit | 63,675 | $100.7M | 9.1 | $11.0M |
 
-Central case, New York City only. For scale, US agencies treat up to $14.2 million per death avoided as worth spending on safety. Live model: [`bridge_business_case.xlsx`](../model/bridge_business_case.xlsx).
+Central case, New York City only, counting protection through 2029. For scale, US agencies treat up to $14.2 million per death avoided as worth spending on safety. Live model: [`bridge_business_case.xlsx`](../model/bridge_business_case.xlsx).
 
 ## Four results I did not expect
 
 1. **Just keeping the program open longer is the weakest use of money.** An application can take 30 business days to decide, so many of the added units arrive after the heat. Option B costs more per death avoided than doing nothing new, and it is the only option above the benchmark in the central case.
-2. **The approach matters even with no new money.** Option D scaled down to the 2026 budget would avoid about 3.5 deaths, 83% more than option A. The full plan needs about $31 million more than the 2026 level, and that money has not been identified.
-3. **Moving money earlier is free protection.** Shifting the 2029 units to 2028 costs nothing and adds 17% to the summers of protection delivered. The city handled 73,000 units in one summer in 2020, so 42,450 in 2028 has a precedent.
+2. **The approach matters even with no new money.** Option D scaled down to the 2026 budget would avoid about 3.5 deaths, 83% more than option A through 2029. Counting five summers of use per unit, the gain is 46%. The full plan needs about $31 million more than the 2026 level, and that money has not been identified.
+3. **Moving money earlier brings protection forward. It does not add any.** Shifting the 2029 units to 2028 costs nothing and gives 17% more protected summers before the law starts. Over a unit's full life, options C and D protect equally. The reason to choose D is timing: these are the summers with no landlord duty. The city handled 73,000 units in one summer in 2020, so 42,450 in 2028 has a precedent.
 4. **A bill credit works only if it is aimed.** Paid to every aided home it costs $35 million per extra death avoided. Paid only to the 14% who limit use because of cost, it would cost about $5 million.
 
 ## Where the answer changes
@@ -30,6 +30,7 @@ Central case, New York City only. For scale, US agencies treat up to $14.2 milli
 | Air conditioning cuts the odds of death by less than 60% (the central value is 77%) | Option D misses the benchmark. The study's cautious limit is a 40% cut, so this is possible |
 | Fewer than 29% of units go to homes that had none | Option D misses the benchmark |
 | Every cautious value holds at once | No option comes close: D costs $241 million per death avoided. It beats option A by only 6%, and option A moves ahead if finding a household costs more than $260 |
+| Each unit counts for five summers of use, not only to 2029 | Options C and D tie at $3.3 million, still ahead of the 2026 level at $4.8 million. In the cautious case the 2026 level ranks first |
 | Records find no more older people than today's process | D costs $11.0 million and still ranks first |
 | Today's program already reaches as many older people as D would | The 2026 level costs $8.5 million; D still ranks first at $7.1 million |
 

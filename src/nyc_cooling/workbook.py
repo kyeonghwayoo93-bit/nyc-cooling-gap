@@ -241,7 +241,7 @@ def build(known: dict) -> None:
         ("1. Change yellow cells on Inputs (assumptions) or Options (your own plan). This page updates at once.", False),
         ("2. Scenarios shows the cautious, central and favorable cases side by side. Sensitivity shows which input matters most.", False),
         ("What is left out", True),
-        ("Benefits: hospital stays, comfort, and protection after 2029, although units usually last longer. This understates every option.", False),
+        ("Benefits: hospital stays, comfort, and protection after 2029, although units usually last longer. This understates every option, and most of all those that deliver in 2029.", False),
         ("Costs: the household's own electricity, extra load on the grid, and program staff beyond outreach.", False),
         ("Warning", True),
         ("The effect of air conditioning comes from observational studies of heat waves, not from a trial in New York.", False),

@@ -38,6 +38,15 @@ def test_option_d_ranks_first_in_every_scenario(table):
     assert best.str.startswith("D.").all()
 
 
+def test_ranking_over_the_full_life_of_a_unit():
+    known = options.facts()
+    a, _, c, d = options.OPTIONS
+    for name in options.SCENARIOS:
+        cost = {o: options.full_life_cost(o, options.scenario(name), known) for o in (a, c, d)}
+        assert cost[c] == pytest.approx(cost[d])
+        assert (cost[a] < cost[d]) == (name == "Cautious")
+
+
 def test_more_protection_never_costs_more_per_death():
     known, central = options.facts(), options.scenario("Central")
     d = list(options.OPTIONS)[-1]
@@ -56,7 +65,9 @@ def test_business_case_quotes_the_current_results(table):
     c, d = central.protected_summers.iloc[2], central.protected_summers.iloc[3]
     slip = 21225 * (s["first_summer"]["june"] - s["first_summer"]["closing"]) / d
     expected += [
-        f"adds {d / c - 1:.0%} to the summers", f"falls by only {slip:.0%}",
+        f"gives {d / c - 1:.0%} more protected summers",
+        f"tie at ${s['full_life_cost_per_death_D_central'] / 1e6:.1f} million",
+        f"2026 level at ${s['full_life_cost_per_death_A_central'] / 1e6:.1f} million", f"falls by only {slip:.0%}",
         f"${s['extra_cost_per_death_of_credit'] / 1e6:.0f} million per extra death",
         f"about ${s['credit_only_for_those_who_limit_use'] / 1e6:.0f} million",
         f"less than {1 - s['highest_odds_ratio_that_meets_benchmark_D']:.0%} (the central",

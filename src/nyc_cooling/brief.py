@@ -41,7 +41,7 @@ def draw_calendar() -> None:
     with database.connect() as connection:
         daily = connection.sql("select * from mart_daily where aid_closed_on is not null order by day").df()
     share = pd.read_csv(config.RESULTS / "gap" / "protection_gap.csv").set_index("summer").share_after_aid_closed
-    figure, blank = style.new_figure("", "", width=WIDTH / inch, height=4.75)
+    figure, blank = style.new_figure("", "", width=WIDTH / inch, height=4.4)
     blank.remove()
     summers = sorted(daily.summer.unique())
     grid = figure.add_gridspec(len(summers), 1, left=0.045, right=0.80, top=0.915, bottom=0.05, hspace=0.28)
@@ -137,7 +137,7 @@ def build() -> None:
                   f"<b>{s['deaths_avoided_D']:.0f} deaths</b> in the central case, against "
                   f"{s['deaths_avoided_A']:.0f} deaths for ${s['cost_A'] / 1e6:.0f} million at the 2026 level.", text),
         Paragraph(f"If no new money is found, the same approach at the 2026 budget would still avoid about "
-                  f"{equal['deaths_avoided']:.1f} deaths, {equal['more_than_today']:.0%} more than today's approach.",
+                  f"{equal['deaths_avoided']:.1f} deaths, {equal['more_than_today']:.0%} more than today's approach through 2029.",
                   ParagraphStyle("t", parent=text, spaceAfter=0)),
     ]]], colWidths=[WIDTH])
     recommendation.setStyle(TableStyle([
@@ -145,7 +145,7 @@ def build() -> None:
         ("RIGHTPADDING", (0, 0), (-1, -1), 11), ("TOPPADDING", (0, 0), (-1, -1), 8),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 9)]))
 
-    chart = Image(str(CHART), width=WIDTH, height=4.75 * inch)
+    chart = Image(str(CHART), width=WIDTH, height=4.4 * inch)
     chart.hAlign = "LEFT"
     page_one = [
         Paragraph("New York's cooling aid closes before most of the harm. Three summers are left to fix that.", title),
@@ -166,6 +166,7 @@ def build() -> None:
         Paragraph(f"<b>The 2030 law will not finish the job.</b> The city expects {g['law_opt_in'] / 1000:.0f},000 of "
                   f"{g['renters_without_ac'] / 1000:.0f},000 renter households without cooling to ask for it. About "
                   f"{g['law_left_without'] / 1000:.0f},000 would remain without.", text),
+        Paragraph(PROVENANCE, small),
     ]
 
     labels = {"A": "A. Stay at the 2026 level", "B": "B. Fund 2024 demand, open to August 31",
@@ -179,13 +180,13 @@ def build() -> None:
                      f"${c.cost_per_death / 1e6:.1f}M",
                      f"{_money(o.cost_per_death['Favorable'])} to {_money(o.cost_per_death['Cautious'])}"])
     page_two = [
-        Paragraph("Option D gives the most protection per dollar in all three scenarios",
+        Paragraph("Through 2029, option D gives the most protection per dollar in all three scenarios",
                   ParagraphStyle("h2", parent=heading, spaceBefore=0)),
         table(["Option, summers 2027 to 2029, New York City", "Units", "Cost", "Deaths avoided", "Cost per death avoided",
                "Range, favorable to cautious"], rows, [2.75, 0.65, 0.7, 0.85, 1.0, 1.25], range(1, 6), 3),
         Spacer(1, 4),
         Paragraph("All columns except the last show the central case. US agencies treat up to $14.2M per death avoided as worth spending on "
-                  "safety. B costs more per death than A because units ordered late miss the heat.", small),
+                  "safety. B costs more per death than A because units ordered late miss the heat. D brings protection forward; over a unit's full life, C and D are equal.", small),
         Paragraph("Where the answer changes", heading),
         Paragraph("The ranking is firmer than the dollar values. No public count exists for several inputs, so they are "
                   "estimated from close equivalents, mainly the city's survey of people given a unit in 2020 and a "
@@ -197,6 +198,9 @@ def build() -> None:
              "D misses the benchmark. Stop and redesign"],
             ["Records find no more older people than today's process",
              f"D costs ${s['D_if_records_find_no_more_older_people'] / 1e6:.1f}M per death avoided and still ranks first"],
+            ["Each unit counts for five summers of use, not only to 2029",
+             f"C and D tie at ${s['full_life_cost_per_death_D_central'] / 1e6:.1f}M, ahead of A at "
+             f"${s['full_life_cost_per_death_A_central'] / 1e6:.1f}M. In the cautious case, A ranks first"],
             ["Every cautious value holds at once",
              f"D costs ${s['cautious_D'] / 1e6:.0f}M per death avoided, narrowly ahead of A. All miss the benchmark"],
         ], [3.6, 3.6]),
@@ -223,8 +227,6 @@ def build() -> None:
                   "2026. State program notices. Air conditioning effect: PubMed 17698676. Benchmark: US Department of "
                   "Transportation, 2025. City 2020 program survey: Lane and others 2023. Outreach trial: Finkelstein and "
                   "Notowidigdo 2018. The full source list, SQL, code and Excel model are in the project repository.", small),
-        Spacer(1, 4),
-        Paragraph(PROVENANCE, small),
     ]
 
     def footer(canvas, document):

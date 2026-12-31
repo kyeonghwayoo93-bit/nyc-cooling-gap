@@ -75,6 +75,7 @@ OPTIONS = {
     "D. C, with 2029 units moved up to 2028": (21225, 42450, 0, "june", 1),
 }
 LEAD_DAYS = 42  # 30 business days
+UNIT_LIFE = 5   # summers; the state replaces units once they are five years old
 
 
 def facts() -> dict:
@@ -124,6 +125,13 @@ def evaluate(option: str, values: dict, known: dict, credit: bool = False) -> di
     avoided = per_unit_summer * protected
     return {"units": sum(units), "protected_summers": protected, "cost": cost,
             "deaths_avoided": avoided, "cost_per_death": cost / avoided}
+
+
+def full_life_cost(option: str, values: dict, known: dict) -> float:
+    """Cost per death avoided when every unit counts for its whole life, not only to 2029."""
+    result, (units, first, _) = evaluate(option, values, known), plan(option, known)
+    summers = sum(units) * (first + UNIT_LIFE - 1)
+    return result["cost_per_death"] * result["protected_summers"] / summers
 
 
 def scenario(name: str) -> dict:
@@ -234,6 +242,8 @@ def run() -> dict:
             credit_cost * (1 - scenario("Central")["use"])
             / (by_letter["E"].deaths_avoided - by_letter["D"].deaths_avoided)),
         **stress_tests(known),
+        **{f"full_life_cost_per_death_{name[0]}_{s.lower()}": round(full_life_cost(name, scenario(s), known))
+           for name in OPTIONS for s in SCENARIOS},
         "older_homes_without_ac": round(known["homes_without_ac"] * known["older_householders"]),
         "older_homes_targeted_D": round(central.units[d] * scenario("Central")["older_records"]),
         "cautious_D": round(float(table[(table.option == d) & (table.scenario == "Cautious")].cost_per_death.iloc[0])),

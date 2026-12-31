@@ -13,8 +13,9 @@ English | [한국어](README.ko.md)
 **Find older people without cooling through existing benefit records, have units running by June 1, and put the money into 2027 and 2028.**
 
 - The full plan costs $56 million and avoids about 8 deaths in the central case, against 2 deaths for $25 million at the 2026 level.
-- With no new money, the same approach at the 2026 budget would still avoid about 3.5 deaths, 83% more than today's approach.
-- It gives the most protection per dollar in the cautious, central and favorable scenarios, though only narrowly in the cautious one.
+- With no new money, the same approach at the 2026 budget would still avoid about 3.5 deaths, 83% more than today's approach through 2029 (46% more over five summers of use per unit).
+- Counting protection through 2029, it gives the most per dollar in the cautious, central and favorable scenarios, though only narrowly in the cautious one. Counting five summers of use per unit, it still leads in the central and favorable scenarios, but the 2026 approach leads in the cautious one.
+- Moving the 2029 units to 2028 brings protection forward to the summers before the law. It does not add protection over a unit's life.
 
 **Short on time? Read the [two-page brief (PDF)](brief/executive_brief.pdf).**
 
@@ -35,7 +36,7 @@ English | [한국어](README.ko.md)
 | **D. Same as C, with 2029 units moved up to 2028** | **63,675** | **$56.2M** | **7.9** | **$7.1M** |
 | E. Same as D, plus a $300 summer bill credit | 63,675 | $100.7M | 9.1 | $11.0M |
 
-Central case, New York City. US agencies treat up to $14.2M per death avoided as worth spending on safety.
+Central case, New York City, counting protection through 2029. US agencies treat up to $14.2M per death avoided as worth spending on safety.
 
 **The ranking is firmer than the dollar values.** Option D ranges from $0.4M to $241M per death avoided, and in the cautious case no option meets the benchmark. The [business case](docs/business_case.md) shows which assumptions decide this.
 

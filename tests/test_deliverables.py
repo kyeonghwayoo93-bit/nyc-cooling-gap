@@ -80,3 +80,10 @@ def test_brief_is_two_pages_and_quotes_the_current_results():
 def test_business_case_quotes_the_same_budget_result():
     equal = brief.same_budget(load("options"))
     assert f"about {equal['deaths_avoided']:.1f} deaths, {equal['more_than_today']:.0%} more" in read("docs/business_case.md")
+
+
+@pytest.mark.parametrize("name", [*READMES, "docs/business_case.md"])
+def test_full_life_gain_is_quoted(name):
+    s = load("options")
+    gain = s["full_life_cost_per_death_A_central"] / s["full_life_cost_per_death_D_central"] - 1
+    assert f"{gain:.0%}" in read(name)

@@ -1,0 +1,35 @@
+name: nyc-cooling-gap
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  # analysis
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - statsmodels
+  # geography
+  - geopandas-base
+  - pyproj
+  - pyogrio
+  - rasterio
+  # SQL layer
+  - python-duckdb
+  # deliverables
+  - matplotlib-base
+  - openpyxl
+  - reportlab
+  - pypdf
+  # notebooks and tests
+  - ipykernel
+  - nbconvert
+  - pytest
+  - pip
+  - setuptools
+  - pip:
+      - --editable .
+# keep packages from other Python installs on the same computer out of this environment
+variables:
+  PYTHONNOUSERSITE: "1"

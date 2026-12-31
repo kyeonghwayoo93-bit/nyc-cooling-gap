@@ -1,0 +1,26 @@
+"""Command line: python -m nyc_cooling all"""
+
+from __future__ import annotations
+
+import argparse
+
+from nyc_cooling.audit import run as audit
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="python -m nyc_cooling")
+    steps = parser.add_subparsers(dest="step", required=True)
+    steps.add_parser("all", help="rebuild everything")
+    step = steps.add_parser("audit", help="step 1: audit of the original model")
+    step.add_argument("--part", choices=(*audit.PARTS, "summary"), help="run one part only")
+    options = parser.parse_args()
+    if options.step == "all":
+        audit.run()
+    elif options.part == "summary":
+        audit.summarise()
+    else:
+        audit.run(options.part)
+
+
+if __name__ == "__main__":
+    main()

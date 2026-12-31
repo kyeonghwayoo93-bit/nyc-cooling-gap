@@ -1,0 +1,4 @@
+fact,value
+largest row 'distance' in training,112280.0
+largest row 'distance' in submission,10400.0
+importance of the three row-order features,0.3871

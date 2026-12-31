@@ -1,0 +1,27 @@
+# inputs that may not be redistributed, and rebuildable downloads
+data/challenge/
+data/raw/
+build/
+*.tif
+*.tiff
+*.duckdb
+*.duckdb.wal
+
+# local settings and secrets
+.env
+*.local.*
+
+# Python and notebooks
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# editors, Office and OS files
+.vscode/
+.idea/
+~$*
+*.twb.bak
+Thumbs.db
+.DS_Store

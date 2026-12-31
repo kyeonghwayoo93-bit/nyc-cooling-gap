@@ -1,0 +1,21 @@
+input,seed,r2
+original 20 features,123,0.9503
+satellite features only,123,0.9052
+table row number only,123,0.9537
+longitude and latitude only,123,0.9565
+no model: copy the nearest reading,123,0.964
+original 20 features,1,0.9534
+satellite features only,1,0.903
+table row number only,1,0.964
+longitude and latitude only,1,0.9578
+no model: copy the nearest reading,1,0.9614
+original 20 features,2,0.9524
+satellite features only,2,0.9029
+table row number only,2,0.9641
+longitude and latitude only,2,0.9597
+no model: copy the nearest reading,2,0.961
+original 20 features,3,0.9484
+satellite features only,3,0.9064
+table row number only,3,0.9597
+longitude and latitude only,3,0.9571
+no model: copy the nearest reading,3,0.96

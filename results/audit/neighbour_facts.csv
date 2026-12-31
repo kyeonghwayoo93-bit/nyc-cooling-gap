@@ -1,0 +1,9 @@
+fact,value
+readings used,8932.0
+median distance to nearest training reading (m),8.6067
+share within 25 m,0.9785
+median temperature gap to that reading (F),0.0
+median temperature gap between two random readings (F),1.37
+share whose satellite look-alike is within 50 m,0.9624
+correlation with the previous row,0.979
+correlation with the row 100 before,0.4453

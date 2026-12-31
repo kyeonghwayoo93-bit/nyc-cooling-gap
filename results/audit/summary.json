@@ -1,0 +1,12 @@
+{
+  "original_test_r2": 0.951,
+  "copy_nearest_r2_same_test": 0.962,
+  "median_distance_m_same_test": 8.6,
+  "submitted_r2": 0.185,
+  "fault_removed_r2": 0.912,
+  "unmeasured_area_r2": 0.181,
+  "unmeasured_area_distance_m": 390,
+  "hit_rate_submitted": 0.24,
+  "hit_rate_fault_removed": 0.817,
+  "hit_rate_unmeasured_area": 0.317
+}

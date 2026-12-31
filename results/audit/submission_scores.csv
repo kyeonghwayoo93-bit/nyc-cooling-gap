@@ -1,0 +1,7 @@
+prediction,r2,correlation,hit_rate_top10
+submitted final file,0.1854,0.4919,0.2404
+"submitted earlier, simpler file",0.7841,0.886,0.7981
+rebuild with the row-order fault,-0.363,0.4651,0.2788
+"rebuild, row-order features removed",0.9121,0.9571,0.8173
+"rebuild, row numbers realigned",0.9578,0.9793,0.8365
+no model: copy the nearest reading,0.969,0.9845,0.9327

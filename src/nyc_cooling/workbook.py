@@ -14,16 +14,19 @@ PATH = config.ROOT / "model" / "bridge_business_case.xlsx"
 KEYS = list(options.INPUTS)
 LABELS = {"deaths": "Heat deaths a year in scope", "odds": "Odds of death with AC against without",
           "use": "Units run when needed", "additional": "Units going to homes with none",
-          "older_deaths": "Heat deaths aged 60+", "unit_cost": "Cost per unit installed",
+          "older_deaths": "Heat deaths aged 60+",
+          "older_today": "Units to homes with someone 60+, today",
+          "older_records": "Units to homes with someone 60+, from records", "unit_cost": "Cost per unit installed",
           "outreach": "Cost to find one household from records"}
 FORMATS = {"deaths": "#,##0", "odds": "0.00", "use": "0%", "additional": "0%", "older_deaths": "0%",
+           "older_today": "0%", "older_records": "0%",
            "unit_cost": "$#,##0", "outreach": "$#,##0"}
 MILLIONS = '$#,##0.0,,"M"'
 BLUE, GREEN, BLACK = "0000FF", "008000", "000000"
 YELLOW, HEAD, PALE = (PatternFill("solid", fgColor=c) for c in ("FFFF00", "1F3A5F", "EAF1F8"))
 LINE = Border(bottom=Side(style="thin", color="C2C2C2"))
 FIRST = 6           # first input row
-FACT = 16           # first fact row
+FACT = 17           # first fact row
 CASES = ("Your case", *options.SCENARIOS)
 
 
@@ -71,7 +74,7 @@ def _inputs(book, known):
             _put(s, f"{letter}{r}", value, BLUE, FORMATS[key])
         _put(s, f"G{r}", confidence, wrap=True)
         _put(s, f"H{r}", basis, wrap=True)
-        s.row_dimensions[r].height = 42
+        s.row_dimensions[r].height = 56
     _put(s, f"A{FACT - 1}", "Facts and policy settings", bold=True)
     facts = [
         ("Homes in New York City", known["homes"], "#,##0", "Census Bureau LACE, 2023"),
@@ -95,20 +98,20 @@ def _inputs(book, known):
     shares = DataValidation(type="decimal", operator="between", formula1="0", formula2="1", showErrorMessage=True,
                             error="Enter a share between 0% and 100%.")
     s.add_data_validation(shares)
-    shares.add(f"C{FIRST + 1}:C{FIRST + 4}")
+    shares.add(f"C{FIRST + 1}:C{FIRST + 6}")
 
 
 def _plan(book, known):
     s = book.create_sheet("Options")
     _title(s, "Options", "Units delivered in New York City each year. Change the yellow cells to test your own plan.")
     _head(s, 5, ["Option", "Units 2027", "Units 2028", "Units 2029", "Units, total", "First-summer cover",
-                 "Units to homes with someone 60+", "Found from records (1 = yes)", "Bill credit (1 = yes)"])
+                 "Found from records (1 = yes)", "Bill credit (1 = yes)"])
     cover = {"closing": FACT + 5, "august": FACT + 6, "june": FACT + 7}
     names = [*options.OPTIONS, "E. D, plus a $300 summer bill credit"]
     for i, name in enumerate(names):
         r, credit = 6 + i, int(name.startswith("E."))
         source = list(options.OPTIONS)[-1] if credit else name
-        units, _, older, outreach = options.plan(source, known)
+        units, _, records = options.plan(source, known)
         _put(s, f"A{r}", name)
         for letter, n in zip("BCD", units):
             if credit:
@@ -117,13 +120,12 @@ def _plan(book, known):
                 _put(s, f"{letter}{r}", n, BLUE, "#,##0;(#,##0);-", fill=YELLOW)
         _put(s, f"E{r}", f"=SUM(B{r}:D{r})", fmt="#,##0")
         _put(s, f"F{r}", f"=Inputs!$C${cover[options.OPTIONS[source][3]]}", GREEN, "0.0%")
-        _put(s, f"G{r}", older, BLUE, "0%", fill=YELLOW)
-        _put(s, f"H{r}", outreach, BLUE, "0")
-        _put(s, f"I{r}", credit, BLUE, "0")
+        _put(s, f"G{r}", records, BLUE, "0", fill=YELLOW)
+        _put(s, f"H{r}", credit, BLUE, "0")
     _put(s, "A13", "2026 level: New York City's share of state deliveries in 2024 (13,138 of 23,104) applied to the 18,500 households the state expected in 2026.", "666666")
     _put(s, "A14", "2024 demand: 21,225 applications from New York City. The city delivered 73,000 units in one summer in 2020, so 42,450 in 2028 has a precedent.", "666666")
-    _put(s, "A15", "The 50% and 75% shares for homes with someone 60+ are my judgment. No public count of recipients by age was found.", "666666")
-    _widths(s, [50, 12, 12, 12, 13, 14, 18, 16, 14])
+    _put(s, "A15", "Finding people from records raises the share of units going to homes with someone 60+ and adds the outreach cost. Both are on the Inputs sheet.", "666666")
+    _widths(s, [50, 12, 12, 12, 13, 14, 16, 14])
     return names
 
 
@@ -133,28 +135,30 @@ ENGINE = ["Case", "Option", *[LABELS[k] for k in KEYS], "Units", "Unit-summers o
 
 
 def _engine_row(s, r, case, option_row, input_column, change=None):
-    """One case. Columns C to I hold the inputs; J to Q calculate."""
+    """One case. Columns C to K hold the inputs; L to S calculate."""
     _put(s, f"A{r}", case)
     _put(s, f"B{r}", f"=Options!$A${option_row}", GREEN)
+    v = {}
     for i, key in enumerate(KEYS):
         source = change[1] if change and change[0] == key else input_column
-        _put(s, f"{col(3 + i)}{r}", f"=Inputs!${source}${FIRST + i}", GREEN, FORMATS[key])
+        v[key] = f"{col(3 + i)}{r}"
+        _put(s, v[key], f"=Inputs!${source}${FIRST + i}", GREEN, FORMATS[key])
     o = f"Options!${{}}${option_row}"
-    B, C, D, E, F, G, H, I = (o.format(x) for x in "BCDEFGHI")
-    homes, none, older, credit = (f"Inputs!$C${FACT + i}" for i in (0, 1, 2, 4))
-    use = f"IF({I}=1,1,E{r})"
+    B, C, D, E, F, records, credit = (o.format(x) for x in "BCDEFGH")
+    homes, none, older, amount = (f"Inputs!$C${FACT + i}" for i in (0, 1, 2, 4))
+    share = f"IF({records}=1,{v['older_records']},{v['older_today']})"
     formulas = [
         (f"={E}", "#,##0"),
         (f"={B}*({F}+2)+{C}*({F}+1)+{D}*{F}", "#,##0"),
-        (f"=C{r}*({none}/{homes})/({none}/{homes}+(1-{none}/{homes})*D{r})", "#,##0.0"),
-        (f"={G}*G{r}/{older}+(1-{G})*(1-G{r})/(1-{older})", "0.00"),
-        (f"=L{r}/{none}*(1-D{r})*{use}*F{r}*M{r}*1000", "0.000"),
-        (f"=J{r}*(H{r}+{H}*I{r})+{I}*{credit}*({B}*3+{C}*2+{D})", "$#,##0"),
-        (f"=N{r}*K{r}/1000", "#,##0.0"),
-        (f"=IF(P{r}>0,O{r}/P{r},0)", "$#,##0"),
+        (f"={v['deaths']}*({none}/{homes})/({none}/{homes}+(1-{none}/{homes})*{v['odds']})", "#,##0.0"),
+        (f"={share}*{v['older_deaths']}/{older}+(1-{share})*(1-{v['older_deaths']})/(1-{older})", "0.00"),
+        (f"=N{r}/{none}*(1-{v['odds']})*IF({credit}=1,1,{v['use']})*{v['additional']}*O{r}*1000", "0.000"),
+        (f"=L{r}*({v['unit_cost']}+{records}*{v['outreach']})+{credit}*{amount}*({B}*3+{C}*2+{D})", "$#,##0"),
+        (f"=P{r}*M{r}/1000", "#,##0.0"),
+        (f"=IF(R{r}>0,Q{r}/R{r},0)", "$#,##0"),
     ]
     for i, (formula, fmt) in enumerate(formulas):
-        _put(s, f"{col(10 + i)}{r}", formula, fmt=fmt)
+        _put(s, f"{col(3 + len(KEYS) + i)}{r}", formula, fmt=fmt)
 
 
 def build(known: dict) -> None:
@@ -175,12 +179,13 @@ def build(known: dict) -> None:
             where[case, name] = r
             r += 1
     chosen = 9  # option D on the Options sheet
-    for key in KEYS:
+    moved = [k for k in KEYS if k != "older_today"]  # option D does not use it
+    for key in moved:
         for case in ("Cautious", "Favorable"):
             _engine_row(engine, r, f"Central, {LABELS[key].lower()}: {case.lower()}", chosen, "E", (key, columns[case]))
             where[key, case] = r
             r += 1
-    _widths(engine, [48, 48, *[13] * 7, 11, 14, 14, 13, 14, 15, 11, 16])
+    _widths(engine, [48, 48, *[13] * len(KEYS), 11, 14, 14, 13, 14, 15, 11, 16])
     engine.freeze_panes = "C6"
 
     _title(results, "Scenarios", "Cost per heat death avoided. Green = at or below the benchmark, red = above it.")
@@ -189,9 +194,9 @@ def build(known: dict) -> None:
         r = 6 + i
         _put(results, f"A{r}", name)
         for letter, case in zip("BCDE", CASES):
-            _put(results, f"{letter}{r}", f"=Engine!$Q${where[case, name]}", GREEN, MILLIONS)
-        _put(results, f"G{r}", f"=Engine!$O${where['Central', name]}", GREEN, MILLIONS)
-        _put(results, f"H{r}", f"=Engine!$P${where['Central', name]}", GREEN, "#,##0.0")
+            _put(results, f"{letter}{r}", f"=Engine!$S${where[case, name]}", GREEN, MILLIONS)
+        _put(results, f"G{r}", f"=Engine!$Q${where['Central', name]}", GREEN, MILLIONS)
+        _put(results, f"H{r}", f"=Engine!$R${where['Central', name]}", GREEN, "#,##0.0")
     _put(results, "A12", "Benchmark")
     _put(results, "B12", f"=Inputs!$C${FACT + 3}", GREEN, MILLIONS)
     good, bad = PatternFill(bgColor="D5F0DA"), PatternFill(bgColor="F8D7D7")
@@ -202,33 +207,33 @@ def build(known: dict) -> None:
     _title(tornado, "Sensitivity", "Option D, central case, one input moved at a time.")
     _head(tornado, 5, ["Input", "Cost per death, cautious value", "Cost per death, favorable value", "Swing",
                        "Meets benchmark at the cautious value?"])
-    for i, key in enumerate(KEYS):
+    for i, key in enumerate(moved):
         r = 6 + i
         _put(tornado, f"A{r}", LABELS[key])
-        _put(tornado, f"B{r}", f"=Engine!$Q${where[key, 'Cautious']}", GREEN, MILLIONS)
-        _put(tornado, f"C{r}", f"=Engine!$Q${where[key, 'Favorable']}", GREEN, MILLIONS)
+        _put(tornado, f"B{r}", f"=Engine!$S${where[key, 'Cautious']}", GREEN, MILLIONS)
+        _put(tornado, f"C{r}", f"=Engine!$S${where[key, 'Favorable']}", GREEN, MILLIONS)
         _put(tornado, f"D{r}", f"=B{r}-C{r}", fmt=MILLIONS)
         _put(tornado, f"E{r}", f'=IF(B{r}<=Inputs!$C${FACT + 3},"Yes","No")')
     d = where["Central", names[3]]
     _put(tornado, "A15", "Break-even", bold=True)
     _put(tornado, "A16", "Heat deaths a year in scope needed to meet the benchmark")
-    _put(tornado, "B16", f"=Engine!$C${d}*Engine!$Q${d}/Inputs!$C${FACT + 3}", fmt="#,##0.0")
+    _put(tornado, "B16", f"=Engine!$C${d}*Engine!$S${d}/Inputs!$C${FACT + 3}", fmt="#,##0.0")
     _put(tornado, "A17", "Extra cost per extra death avoided: bill credit for every aided home")
     e = where["Central", names[4]]
-    _put(tornado, "B17", f"=(Engine!$O${e}-Engine!$O${d})/(Engine!$P${e}-Engine!$P${d})", fmt=MILLIONS)
+    _put(tornado, "B17", f"=(Engine!$Q${e}-Engine!$Q${d})/(Engine!$R${e}-Engine!$R${d})", fmt=MILLIONS)
     _put(tornado, "A18", "Same, credit only for homes that limit use because of cost")
     _put(tornado, "B18", f"=B17*(1-Engine!$E${d})", fmt=MILLIONS)
     _widths(tornado, [66, 20, 20, 16, 22])
 
     s = summary
     _title(s, "Cooling aid in New York City, 2027 to 2029: what each option buys",
-           "Built on public data. Judgment calls are marked on the Inputs sheet.")
+           "Built on public data. The basis of every assumption is on the Inputs sheet.")
     _head(s, 4, ["Your case (starts at the central values)", "Units", "Program cost", "Deaths avoided", "Cost per death avoided",
                  "Meets benchmark?"])
     for i, name in enumerate(names):
         r, x = 5 + i, where["Your case", name]
         _put(s, f"A{r}", name)
-        for letter, source, fmt in (("B", "J", "#,##0"), ("C", "O", MILLIONS), ("D", "P", "#,##0.0"), ("E", "Q", MILLIONS)):
+        for letter, source, fmt in (("B", "L", "#,##0"), ("C", "Q", MILLIONS), ("D", "R", "#,##0.0"), ("E", "S", MILLIONS)):
             _put(s, f"{letter}{r}", f"=Engine!${source}${x}", GREEN, fmt)
         _put(s, f"F{r}", f'=IF(E{r}<=Inputs!$C${FACT + 3},"Yes","No")')
     notes = [

@@ -169,8 +169,8 @@ def build() -> None:
     ]
 
     labels = {"A": "A. Stay at the 2026 level", "B": "B. Fund 2024 demand, open to August 31",
-              "C": "C. Same units as B, found from records, in place by June 1",
-              "D": "D. Same as C, with 2029 units moved up to 2028", "E": "E. Same as D, plus a $300 summer bill credit"}
+              "C": "C. B, found from records, by June 1",
+              "D": "D. C, with 2029 units moved to 2028", "E": "E. D, plus a $300 summer bill credit"}
     rows = []
     for letter_, label in labels.items():
         o = options[options.option.str.startswith(letter_ + ".")].set_index("scenario")
@@ -187,9 +187,9 @@ def build() -> None:
         Paragraph("All columns except the last show the central case. US agencies treat up to $14.2M per death avoided as worth spending on "
                   "safety. B costs more per death than A because units ordered late miss the heat.", small),
         Paragraph("Where the answer changes", heading),
-        Paragraph("The ranking is firmer than the dollar values. Three inputs are my judgment because no public count "
-                  "exists: the share of units going to homes with none, the share going to people aged 60 or over, and "
-                  "the cost of outreach.", text),
+        Paragraph("The ranking is firmer than the dollar values. No public count exists for several inputs, so they are "
+                  "estimated from close equivalents, mainly the city's survey of people given a unit in 2020 and a "
+                  "randomized trial of outreach to older people.", text),
         table(["If this turns out to be true", "Then"], [
             [f"Air conditioning cuts the odds of death by less than {1 - s['highest_odds_ratio_that_meets_benchmark_D']:.0%} "
              "(central 77%, cautious 40%)", "D misses the $14.2M benchmark"],
@@ -198,8 +198,8 @@ def build() -> None:
             ["Records find no more older people than today's process",
              f"D costs ${s['D_if_records_find_no_more_older_people'] / 1e6:.1f}M per death avoided and still ranks first"],
             ["Every cautious value holds at once",
-             f"D costs ${s['cautious_D'] / 1e6:.0f}M per death avoided. No option meets the benchmark"],
-        ], [3.9, 3.3]),
+             f"D costs ${s['cautious_D'] / 1e6:.0f}M per death avoided, narrowly ahead of A. All miss the benchmark"],
+        ], [3.6, 3.6]),
         Paragraph("What has to happen, and who decides", heading),
         table(["By", "Action", "Who decides"], [
             ["February 2027", "Agree data sharing between benefit records and the cooling program",
@@ -221,8 +221,9 @@ def build() -> None:
         Paragraph("NYC Health daily heat-related emergency visits, 2022 to 2026, and heat mortality report 2026. Census "
                   "Bureau estimates of homes without air conditioning, 2023. City impact statement for Local Law 23 of "
                   "2026. State program notices. Air conditioning effect: PubMed 17698676. Benchmark: US Department of "
-                  "Transportation, 2025. The full source list, SQL, code and Excel model are in the project repository.", small),
-        Spacer(1, 7),
+                  "Transportation, 2025. City 2020 program survey: Lane and others 2023. Outreach trial: Finkelstein and "
+                  "Notowidigdo 2018. The full source list, SQL, code and Excel model are in the project repository.", small),
+        Spacer(1, 4),
         Paragraph(PROVENANCE, small),
     ]
 

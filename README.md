@@ -12,9 +12,9 @@ English | [한국어](README.ko.md)
 
 **Find older people without cooling through existing benefit records, have units running by June 1, and put the money into 2027 and 2028.**
 
-- The full plan costs $56 million and avoids about 10 deaths in the central case, against 3 deaths for $25 million at the 2026 level.
-- With no new money, the same approach at the 2026 budget would still avoid about 4.7 deaths, 57% more than today's approach.
-- It gives the most protection per dollar in the cautious, central and favorable scenarios.
+- The full plan costs $56 million and avoids about 8 deaths in the central case, against 2 deaths for $25 million at the 2026 level.
+- With no new money, the same approach at the 2026 budget would still avoid about 3.7 deaths, 72% more than today's approach.
+- It gives the most protection per dollar in the cautious, central and favorable scenarios, though only narrowly in the cautious one.
 
 **Short on time? Read the [two-page brief (PDF)](brief/executive_brief.pdf).**
 
@@ -29,15 +29,15 @@ English | [한국어](README.ko.md)
 
 | Option, summers 2027 to 2029 | Units | Cost | Deaths avoided | Cost per death avoided |
 |---|---:|---:|---:|---:|
-| A. Stay at the 2026 level | 31,560 | $25.2M | 3.0 | $8.4M |
-| B. Fund 2024 demand, open to August 31 | 63,675 | $50.9M | 4.7 | $10.9M |
-| C. Same units as B, found from records, in place by June 1 | 63,675 | $55.7M | 8.9 | $6.3M |
-| **D. Same as C, with 2029 units moved up to 2028** | **63,675** | **$55.7M** | **10.5** | **$5.3M** |
-| E. Same as D, plus a $300 summer bill credit | 63,675 | $100.3M | 12.2 | $8.3M |
+| A. Stay at the 2026 level | 31,560 | $25.2M | 2.1 | $11.8M |
+| B. Fund 2024 demand, open to August 31 | 63,675 | $50.9M | 3.3 | $15.4M |
+| C. Same units as B, found from records, in place by June 1 | 63,675 | $56.2M | 7.0 | $8.1M |
+| **D. Same as C, with 2029 units moved up to 2028** | **63,675** | **$56.2M** | **8.2** | **$6.9M** |
+| E. Same as D, plus a $300 summer bill credit | 63,675 | $100.7M | 9.5 | $10.6M |
 
 Central case, New York City. US agencies treat up to $14.2M per death avoided as worth spending on safety.
 
-**The ranking is firmer than the dollar values.** Option D ranges from $0.6M to $96M per death avoided, and in the cautious case no option meets the benchmark. The [business case](docs/business_case.md) shows which assumptions decide this.
+**The ranking is firmer than the dollar values.** Option D ranges from $0.4M to $221M per death avoided, and in the cautious case no option meets the benchmark. The [business case](docs/business_case.md) shows which assumptions decide this.
 
 ## Why I changed the question
 
@@ -54,6 +54,7 @@ With the second fault fixed, the score on the submission points rises to 0.91. A
 |---|---|
 | The decision on two pages | [Executive brief](brief/executive_brief.pdf) |
 | Options, break-even points and next steps | [Business case](docs/business_case.md) and [Excel model](model/bridge_business_case.xlsx) with live formulas |
+| Where each assumption comes from | [Assumptions and evidence](docs/assumptions.md) |
 | Evidence, and what would prove each finding wrong | [Findings](docs/findings.md) |
 | Stakeholders, measures and evaluation design | [Stakeholders and measures](docs/kpis.md) |
 | SQL: staging, analysis tables, quality checks | [`sql/`](sql/) |
@@ -67,8 +68,8 @@ Built with Python, SQL (DuckDB) and Excel.
 
 - The visit data shows a mismatch in timing. It does not show that closing aid caused illness or deaths.
 - Emergency visits are suspected cases and include people who fell ill outdoors.
-- Three model inputs are my judgment because I found no public count: the share of units going to homes with none, the share going to people aged 60 or over, and the cost of outreach.
-- The full plan covers about 23% of homes without air conditioning and needs about $30 million more than the 2026 level. That money has not been identified.
+- No public count exists for five model inputs, such as the share of units going to homes with none. I estimated them from close equivalents, mainly the city's 2020 air conditioner program and a randomized trial of outreach. [Assumptions and evidence](docs/assumptions.md) shows each source and its weak point.
+- The full plan covers about 23% of homes without air conditioning and needs about $31 million more than the 2026 level. That money has not been identified.
 
 ## Run it
 

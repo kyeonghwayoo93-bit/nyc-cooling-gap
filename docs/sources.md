@@ -32,8 +32,11 @@ Two things to keep in mind. Counting any day at 95 °F or more as an alert day m
 
 Each date comes from a numbered state notice or a city page. The state's site blocks automated downloads, so I confirmed the 2022 to 2025 notices from the text quoted in search results and from other official pages, not from the original PDF. Opening dates for 2022 to 2024 come from state announcements and are not used in any result.
 
+Inputs with no direct count are worked out in [assumptions.md](assumptions.md).
+
 ## Still open
 
+- **Who receives cooling aid.** Federal reports list the share of New York's cooling recipients with a member aged 60 or over, but the site blocks automated downloads. The model uses the share for all energy aid (42%) until that table is checked.
 - **2026 cooling budget.** Press reports say about $15 million. I found no government document, so the business case treats it as low confidence.
 - **2024 state deliveries.** The state expected 27,000 households; a news report puts the actual number at 23,104.
 - **End date of the Essential Plan program in 2026.** The city's page says July 6, an insurer's page says August 31. I use July 6.

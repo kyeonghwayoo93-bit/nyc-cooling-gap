@@ -17,6 +17,26 @@ from nyc_cooling import config, database, style
 OUT = config.RESULTS / "options"
 BENCHMARK = 14_200_000
 
+
+def _evidence() -> dict:
+    """Inputs with no direct count, worked out from published figures. See docs/assumptions.md."""
+    e = pd.read_csv(config.ROOT / "data" / "reference" / "input_evidence.csv").set_index("key").value
+    prices = e.cpi_2026 / e.cpi_2016
+    letter, helped = e.enrolled_letter - e.enrolled_no_outreach, e.enrolled_letter_and_help - e.enrolled_no_outreach
+    today, precedent = e.ny_energy_aid_older_member, e.getcool_aged_60
+    return {
+        "use": (round(1 - e.no_use_for_cost_rent_stabilized, 2), 0.86, e.use_among_aided_high),
+        "additional": (e.low_income_area_no_ac, e.getcool_no_ac_before, e.getcool_all_without_working_ac),
+        "older_deaths": tuple(round(float((e.deaths_65_plus + part * e.deaths_55_to_64) / e.deaths_all_ages), 2)
+                              for part in (0, 0.5, 1)),
+        "older_today": (today, today, today),
+        "older_records": (today, round((today + precedent) / 2, 2), precedent),
+        "outreach": tuple(round(float(cost * prices)) for cost in (
+            e.outreach_letter_and_help / letter, e.outreach_letter_and_help / helped, e.outreach_letter / letter)),
+    }
+
+
+EVIDENCE = _evidence()
 # name: (cautious, central, favorable, unit, confidence, basis)
 INPUTS = {
     "deaths": (51, 88, 489, "deaths a year", "high",
@@ -24,23 +44,35 @@ INPUTS = {
                "events only. Favorable: all heat-related deaths, including ordinary hot days"),
     "odds": (0.60, 0.23, 0.23, "odds ratio", "medium",
              "Meta-analysis of heat-wave deaths, PubMed 17698676. Cautious: upper confidence limit"),
-    "use": (0.70, 0.86, 0.95, "share of units run when needed", "medium",
-            "City heat report: 14% of adults limit use because of cost. Range is my judgment"),
-    "additional": (0.50, 0.75, 0.90, "share of units going to homes with none", "low",
-                   "My judgment. The program also replaces old units; no public count found"),
-    "older_deaths": (0.55, 0.70, 0.85, "share of deaths aged 60+", "low",
-                     "My judgment. The city reports the highest rates at 60+ but no share for all heat deaths"),
+    "use": (*EVIDENCE["use"], "share of units run when needed", "medium",
+            "Central: 14% of city adults limit use because of cost (city heat report); 87% of people given a unit by the "
+            "city in 2020 used it at least half the time. Cautious: 34% of rent-stabilized households went without "
+            "because of cost. Favorable: upper limit of the 87%"),
+    "additional": (*EVIDENCE["additional"], "share of units going to homes with none", "medium",
+                   "Central: 57% of people given a unit by the city in 2020 had none the summer before. Cautious: 29%, the "
+                   "share without one in the city's lowest-access neighborhoods. Favorable: every unit goes to a home "
+                   "without a working one, as that program's rule required"),
+    "older_deaths": (*EVIDENCE["older_deaths"], "share of deaths aged 60+", "medium",
+                     "New York City deaths in 2023 by age, without accidents, violence and nursing homes. Assumes heat raises "
+                     "deaths at the same rate at every age. Range: how many of those aged 55 to 64 are 60 or over"),
+    "older_today": (*EVIDENCE["older_today"], "share of units, options A and B", "medium",
+                    "42% of New York households on federal energy aid have a member aged 60+ (2023, heating included)"),
+    "older_records": (*EVIDENCE["older_records"], "share of units, options C to E", "medium",
+                      "Favorable: 92%, reached by the city's 2020 program, which enrolled largely from benefit records. "
+                      "Cautious: no better than today. Central: halfway between"),
     "unit_cost": (850, 800, 743, "USD per unit installed", "high",
                   "City upper estimate; program maximum; GetCool average"),
-    "outreach": (150, 75, 40, "USD per household found from records", "low", "My judgment"),
+    "outreach": (*EVIDENCE["outreach"], "USD per household found from records", "medium",
+                 "Randomized trial of outreach to people aged 60+ found from benefit records, at 2026 prices. Central: letter "
+                 "and help to apply. Cautious: same cost, but only the response to a letter. Favorable: letter alone"),
 }
 SCENARIOS = ("Cautious", "Central", "Favorable")
 OPTIONS = {
-    # name: (units 2027, 2028, 2029, arrival pattern, share to homes with someone 60+, list outreach)
-    "A. Stay at the 2026 level": (None, None, None, "closing", 0.50, 0),
-    "B. Fund 2024 demand, open to August 31": (21225, 21225, 21225, "august", 0.50, 0),
-    "C. B, but found from records and in place by June 1": (21225, 21225, 21225, "june", 0.75, 1),
-    "D. C, with 2029 units moved up to 2028": (21225, 42450, 0, "june", 0.75, 1),
+    # name: (units 2027, 2028, 2029, arrival pattern, found from records)
+    "A. Stay at the 2026 level": (None, None, None, "closing", 0),
+    "B. Fund 2024 demand, open to August 31": (21225, 21225, 21225, "august", 0),
+    "C. B, but found from records and in place by June 1": (21225, 21225, 21225, "june", 1),
+    "D. C, with 2029 units moved up to 2028": (21225, 42450, 0, "june", 1),
 }
 LEAD_DAYS = 42  # 30 business days
 
@@ -70,14 +102,15 @@ def facts() -> dict:
     }
 
 
-def plan(option: str, known: dict) -> tuple[list[int], float, float, int]:
-    a, b, c, pattern, older, outreach = OPTIONS[option]
+def plan(option: str, known: dict) -> tuple[list[int], float, int]:
+    a, b, c, pattern, records = OPTIONS[option]
     units = [known["status_quo_units"]] * 3 if a is None else [a, b, c]
-    return units, known["first_summer"][pattern], older, outreach
+    return units, known["first_summer"][pattern], records
 
 
 def evaluate(option: str, values: dict, known: dict, credit: bool = False) -> dict:
-    units, first, older, outreach = plan(option, known)
+    units, first, records = plan(option, known)
+    older = values["older_records" if records else "older_today"]
     p, q = known["homes_without_ac"] / known["homes"], known["older_householders"]
     deaths_without_ac = values["deaths"] * p / (p + (1 - p) * values["odds"])
     risk = deaths_without_ac / known["homes_without_ac"]
@@ -85,7 +118,7 @@ def evaluate(option: str, values: dict, known: dict, credit: bool = False) -> di
     use = 1.0 if credit else values["use"]
     per_unit_summer = risk * (1 - values["odds"]) * use * values["additional"] * mix
     protected = sum(n * (first + 2 - i) for i, n in enumerate(units))
-    cost = sum(units) * (values["unit_cost"] + outreach * values["outreach"])
+    cost = sum(units) * (values["unit_cost"] + records * values["outreach"])
     if credit:
         cost += 300 * sum(n * (3 - i) for i, n in enumerate(units))
     avoided = per_unit_summer * protected
@@ -110,6 +143,8 @@ def sensitivity(known: dict) -> pd.DataFrame:
     """Move one input at a time from its cautious to its favorable value. Option D."""
     option, rows = list(OPTIONS)[-1], []
     for name in INPUTS:
+        if name == "older_today":  # not used by option D
+            continue
         low, high = (evaluate(option, scenario("Central") | {name: scenario(s)[name]}, known)["cost_per_death"]
                      for s in ("Cautious", "Favorable"))
         rows.append({"input": name, "cautious": low, "favorable": high})
@@ -124,19 +159,17 @@ def stress_tests(known: dict) -> dict:
     def cost(option, **change):
         return evaluate(option, central | change, known)["cost_per_death"]
 
-    def with_older_share(option, share):
-        original = OPTIONS[option]
-        OPTIONS[option] = (*original[:4], share, original[5])
-        try:
-            return cost(option)
-        finally:
-            OPTIONS[option] = original
-
+    as_many = {"older_today": central["older_records"]}
+    cautious = scenario("Cautious")
+    a_cautious = evaluate(a, cautious, known)["cost_per_death"]
+    d_free = evaluate(d, cautious | {"outreach": 0}, known)["cost_per_death"]
     grid = np.arange(0.05, 1, 0.001)
     return {
-        "D_if_records_find_no_more_older_people": round(with_older_share(d, 0.50)),
-        "A_if_it_already_reaches_75_percent_older": round(with_older_share(a, 0.75)),
-        "B_if_it_reaches_75_percent_older": round(with_older_share(b, 0.75)),
+        "D_if_records_find_no_more_older_people": round(cost(d, older_records=central["older_today"])),
+        "A_if_it_already_reaches_as_many_older": round(cost(a, **as_many)),
+        "B_if_it_reaches_as_many_older": round(cost(b, **as_many)),
+        "outreach_cost_at_which_A_overtakes_D_in_the_cautious_case":
+            round(cautious["unit_cost"] * (a_cautious / d_free - 1)),
         "highest_odds_ratio_that_meets_benchmark_D":
             round(float(max(o for o in grid if cost(d, odds=o) <= BENCHMARK)), 2),
         "lowest_additional_share_that_meets_benchmark_D":
@@ -161,7 +194,8 @@ def draw(table: pd.DataFrame) -> None:
         axis.plot(cost.Central, row, "o", color=style.BLUE, markersize=10, markeredgecolor=style.SURFACE,
                   markeredgewidth=1.5)
         axis.annotate(_millions(cost.Central), (cost.Central, row), xytext=(-5, 9),
-                      textcoords="offset points", ha="center", fontsize=10.5)
+                      textcoords="offset points", ha="center", fontsize=10.5,
+                      bbox={"facecolor": style.SURFACE, "edgecolor": "none", "pad": 1})
     axis.axvline(BENCHMARK, color=style.MUTED, linewidth=1.5, dashes=(4, 2.7), zorder=0)
     axis.annotate("US safety benchmark: $14.2M", (BENCHMARK, len(options) - 0.42), xytext=(6, 0),
                   textcoords="offset points", fontsize=9.5, color=style.MUTED, va="center")
@@ -201,7 +235,7 @@ def run() -> dict:
             / (by_letter["E"].deaths_avoided - by_letter["D"].deaths_avoided)),
         **stress_tests(known),
         "older_homes_without_ac": round(known["homes_without_ac"] * known["older_householders"]),
-        "older_homes_targeted_D": round(central.units[d] * OPTIONS[d][4]),
+        "older_homes_targeted_D": round(central.units[d] * scenario("Central")["older_records"]),
         "cautious_D": round(float(table[(table.option == d) & (table.scenario == "Cautious")].cost_per_death.iloc[0])),
         "favorable_D": round(float(table[(table.option == d) & (table.scenario == "Favorable")].cost_per_death.iloc[0])),
     }

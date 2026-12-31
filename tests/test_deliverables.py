@@ -53,7 +53,7 @@ def test_readme_quotes_the_current_results(name):
     else:
         expected += [f"{t // 10}만 {t % 10}천" for t in thousands]
         expected += [f"{s['cost_D'] / 1e6:.0f}00만 달러".replace("5600", "5,600"),
-                     f"{s['cost_A'] / 1e6:.0f}00만 달러".replace("2500", "2,500"), f"약 {extra / 10:.0f},000만 달러"]
+                     f"{s['cost_A'] / 1e6:.0f}00만 달러".replace("2500", "2,500"), f"약 {round(extra) * 100:,}만 달러"]
     assert missing(expected, read(name)) == []
 
 

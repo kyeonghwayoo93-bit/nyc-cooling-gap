@@ -61,9 +61,24 @@ def test_business_case_quotes_the_current_results(table):
         f"about ${s['credit_only_for_those_who_limit_use'] / 1e6:.0f} million",
         f"less than {1 - s['highest_odds_ratio_that_meets_benchmark_D']:.0%} (the central",
         f"Fewer than {s['lowest_additional_share_that_meets_benchmark_D']:.0%} of units",
+        f"costs more than ${s['outreach_cost_at_which_A_overtakes_D_in_the_cautious_case']}",
         f"D costs ${s['cautious_D'] / 1e6:.0f} million per death",
         f"D costs ${s['D_if_records_find_no_more_older_people'] / 1e6:.1f} million",
-        f"level costs ${s['A_if_it_already_reaches_75_percent_older'] / 1e6:.1f} million",
+        f"level costs ${s['A_if_it_already_reaches_as_many_older'] / 1e6:.1f} million",
     ]
     plain = text.replace("**", "")
     assert [e for e in expected if e not in plain] == []
+
+
+def test_assumptions_document_shows_the_values_in_use():
+    text = (config.ROOT / "docs" / "assumptions.md").read_text(encoding="utf-8")
+    for name in ("use", "additional", "older_deaths", "older_records"):
+        assert " | ".join(f"{v:.0%}" for v in options.EVIDENCE[name]) in text, name
+    assert " | ".join(f"${v}" for v in options.EVIDENCE["outreach"]) in text
+    assert f"{options.EVIDENCE['older_today'][1]:.0%} in every case" in text
+
+
+def test_every_piece_of_evidence_has_a_source():
+    import pandas as pd
+    table = pd.read_csv(config.ROOT / "data" / "reference" / "input_evidence.csv")
+    assert table.notna().all().all() and table.source_url.str.startswith("https://").all()

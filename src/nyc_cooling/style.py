@@ -21,8 +21,9 @@ def new_figure(title: str, subtitle: str, width: float = 8.6, height: float = 5.
     })
     figure, axis = plt.subplots(figsize=(width, height), facecolor=SURFACE)
     figure.subplots_adjust(left=0.09, right=0.965, top=0.80, bottom=0.14)
-    figure.text(0.03, 0.945, title, fontsize=14.5, fontweight="semibold", va="center")
-    figure.text(0.03, 0.885, subtitle, fontsize=10.5, color=MUTED, va="center")
+    # Fixed distances from the top edge, so tall and short charts get the same header.
+    figure.text(0.03, 1 - 0.28 / height, title, fontsize=14.5, fontweight="semibold", va="center")
+    figure.text(0.03, 1 - 0.58 / height, subtitle, fontsize=10.5, color=MUTED, va="center")
     axis.set_facecolor(SURFACE)
     for side in ("top", "right", "left"):
         axis.spines[side].set_visible(False)

@@ -1,0 +1,6 @@
+housing_type,renters_without_ac,expected_opt_in,opt_in_rate,left_without
+Public housing (NYCHA),25777,14085,0.5464,11692
+Rent stabilized,104211,52452,0.5033,51759
+Market rate,115554,49820,0.4311,65734
+Rent controlled,3758,1883,0.5011,1875
+Other subsidized,8156,4361,0.5347,3795

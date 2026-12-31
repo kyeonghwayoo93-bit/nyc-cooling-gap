@@ -8,9 +8,9 @@ select d.*,
        coalesce(d.day between s.opened and s.closed, false) as small_aid_open,    -- asthma patients on one health plan
        d.max_temp_f >= 95                                  as alert_level_day,   -- generous: any day at 95 F or more
        strftime(d.day, '%m-%d') between '06-15' and '09-15' as in_law_season,    -- Local Law 23 of 2026, from 2030
-       case when d.max_temp_f >= 85 then
-            row_number() over (partition by d.summer, d.max_temp_f >= 85 order by d.day) end
-                                                           as hot_day_number
+       case when d.max_temp_f >= 90 then
+            row_number() over (partition by d.summer, d.max_temp_f >= 90 order by d.day) end
+                                                           as hot_day_number         -- 1 = first day at 90 F or more
 from stg_ed_daily d
 left join stg_program_window w on w.summer = d.summer and w.program = 'HEAP cooling'
 left join stg_program_window s on s.summer = d.summer and s.program = 'Essential Plan cooling';

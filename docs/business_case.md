@@ -1,0 +1,52 @@
+# What to do in the three summers before the law
+
+**Decision.** How should New York spend cooling aid in 2027, 2028 and 2029, before landlords must provide cooling in 2030? The aid program is federal money run by the state. The city takes the applications and can add its own funds.
+
+**Recommendation.** Find older people without cooling from existing benefit records, install by June 1, and put the money into 2027 and 2028 rather than spreading it evenly. In the central case this avoids about 10 deaths for $56 million, against 3 deaths for $25 million at the 2026 level. **It gives the most protection per dollar in all three scenarios.** Whether it also clears the federal benchmark depends mostly on one number, covered below.
+
+![Cost per death avoided](../figures/cost_per_death_avoided.png)
+
+| Option | Units | Program cost | Deaths avoided | Cost per death avoided |
+|---|---|---|---|---|
+| A. Stay at the 2026 level | 31,560 | $25.2M | 3.0 | $8.4M |
+| B. Fund 2024 demand, open to August 31 | 63,675 | $50.9M | 4.7 | $10.9M |
+| C. B, but found from records and in place by June 1 | 63,675 | $55.7M | 8.9 | $6.3M |
+| **D. C, with 2029 units moved up to 2028** | **63,675** | **$55.7M** | **10.5** | **$5.3M** |
+| E. D, plus a $300 summer bill credit | 63,675 | $100.3M | 12.2 | $8.3M |
+
+Central case, New York City only. For scale, US agencies treat up to $14.2 million per death avoided as worth spending on safety. Live model: [`bridge_business_case.xlsx`](../model/bridge_business_case.xlsx).
+
+## Three results I did not expect
+
+1. **Just keeping the program open longer is the weakest use of money.** An application can take 30 business days to decide, so many of the added units arrive after the heat. Option B costs more per death avoided than doing nothing new.
+2. **Moving money earlier is free protection.** Shifting the 2029 units to 2028 costs nothing and adds 17% to the summers of protection delivered. The city handled 73,000 units in one summer in 2020, so 42,450 in 2028 has a precedent.
+3. **A bill credit works only if it is aimed.** Paid to every aided home it costs $26 million per extra death avoided. Paid only to the 14% who limit use because of cost, it would cost about $4 million.
+
+## Where the answer changes
+
+| If this turns out to be true | Then |
+|---|---|
+| Air conditioning cuts the odds of death by less than 52% (the central value is 77%) | Option D misses the benchmark. The study's cautious limit is a 40% cut, so this is possible |
+| Fewer than 28% of units go to homes that had none | Option D misses the benchmark |
+| Every cautious value holds at once | No option comes close: D costs $96 million per death avoided |
+| Records find no more older people than today's process | D costs $7.0 million and still ranks first |
+| Today's program already reaches as many older people as D would | The 2026 level costs $6.4 million; D still ranks first at $5.3 million |
+
+**The ranking is firmer than the dollar values.** Three inputs are my judgment, because I found no public count: the share of units going to homes with none, the share of recipients aged 60 or over, and the cost of outreach.
+
+## What this does not solve
+
+- **Scale.** 63,675 units would cover about 23% of homes without air conditioning. The city estimates 489 heat-related deaths a year, and most happen on ordinary hot days, where evidence on air conditioning is thinner.
+- **Left out of the benefits:** hospital stays, comfort, and protection after 2029. **Left out of the costs:** household electricity, grid load and program staff.
+- **Trees and reflective roofs** are not ranked here. They pay back over decades and cool everyone outdoors, so a three-summer test would be unfair to them. They complement this plan and do not replace it before 2030.
+
+## Next steps and dates
+
+| By | Action | Who decides |
+|---|---|---|
+| February 2027 | Agree data sharing between benefit records and the cooling program | City Department of Social Services, State aid office (OTDA) |
+| April 2027 | Set aside units for people found from records, before open applications | OTDA; city if it adds funds |
+| June 1, 2027 | First 21,225 units in place. If this slips to today's delivery pattern, three-summer protection falls by only 3% | City Department of Social Services |
+| October 2027 | Go or no-go for 2028, on the measures in [kpis.md](kpis.md) | OTDA and City Hall |
+| January 1, 2028 | Public housing cooling plan due | NYCHA |
+| March 1, 2028 | Tenant requests open under the new law. Sign up aided renters at the same time | Housing department (HPD) |

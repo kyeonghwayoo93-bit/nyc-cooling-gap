@@ -1,0 +1,69 @@
+"""The Excel model agrees with Python, and the documents agree with both."""
+
+import json
+
+import openpyxl
+import pytest
+
+from nyc_cooling import config, database, options, workbook
+
+if not database.DATABASE.exists():
+    pytest.skip("run `python -m nyc_cooling data` first", allow_module_level=True)
+
+
+@pytest.fixture(scope="module")
+def table():
+    return options.compare(options.facts())
+
+
+def test_excel_matches_python(table):
+    book = openpyxl.load_workbook(workbook.PATH, data_only=True)
+    if book["Scenarios"]["B6"].value is None:
+        pytest.skip("workbook not recalculated yet; see scripts/recalculate_workbook.ps1")
+    assert not [c.coordinate for s in book for row in s for c in row if str(c.value).startswith("#")]
+    for row in book["Scenarios"].iter_rows(min_row=6, max_row=10, values_only=True):
+        for scenario, value in zip(options.SCENARIOS, row[2:5]):
+            expected = table[(table.option == row[0]) & (table.scenario == scenario)].cost_per_death.item()
+            assert value == pytest.approx(expected, rel=1e-9)
+
+
+def test_workbook_calculates_with_formulas_not_typed_results():
+    sheet = openpyxl.load_workbook(workbook.PATH)["Engine"]
+    for row in sheet.iter_rows(min_row=6, min_col=2, values_only=True):
+        assert all(str(v).startswith("=") for v in row if v is not None)
+
+
+def test_option_d_ranks_first_in_every_scenario(table):
+    best = table.loc[table.groupby("scenario").cost_per_death.idxmin()].option
+    assert best.str.startswith("D.").all()
+
+
+def test_more_protection_never_costs_more_per_death():
+    known, central = options.facts(), options.scenario("Central")
+    d = list(options.OPTIONS)[-1]
+    base = options.evaluate(d, central, known)["cost_per_death"]
+    assert options.evaluate(d, central | {"odds": 0.4}, known)["cost_per_death"] > base
+    assert options.evaluate(d, central | {"unit_cost": 900}, known)["cost_per_death"] > base
+    assert options.evaluate(d, central | {"additional": 0.9}, known)["cost_per_death"] < base
+
+
+def test_business_case_quotes_the_current_results(table):
+    s = json.loads((options.OUT / "summary.json").read_text(encoding="utf-8"))
+    text = (config.ROOT / "docs" / "business_case.md").read_text(encoding="utf-8")
+    central = table[table.scenario == "Central"].set_index("option")
+    expected = [f"{r.units:,} | ${r.cost / 1e6:.1f}M | {r.deaths_avoided:.1f} | ${r.cost_per_death / 1e6:.1f}M"
+                for _, r in central.iterrows()]
+    c, d = central.protected_summers.iloc[2], central.protected_summers.iloc[3]
+    slip = 21225 * (s["first_summer"]["june"] - s["first_summer"]["closing"]) / d
+    expected += [
+        f"adds {d / c - 1:.0%} to the summers", f"falls by only {slip:.0%}",
+        f"${s['extra_cost_per_death_of_credit'] / 1e6:.0f} million per extra death",
+        f"about ${s['credit_only_for_those_who_limit_use'] / 1e6:.0f} million",
+        f"less than {1 - s['highest_odds_ratio_that_meets_benchmark_D']:.0%} (the central",
+        f"Fewer than {s['lowest_additional_share_that_meets_benchmark_D']:.0%} of units",
+        f"D costs ${s['cautious_D'] / 1e6:.0f} million per death",
+        f"D costs ${s['D_if_records_find_no_more_older_people'] / 1e6:.1f} million",
+        f"level costs ${s['A_if_it_already_reaches_75_percent_older'] / 1e6:.1f} million",
+    ]
+    plain = text.replace("**", "")
+    assert [e for e in expected if e not in plain] == []

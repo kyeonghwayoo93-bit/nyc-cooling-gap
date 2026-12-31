@@ -50,4 +50,4 @@ The row-shuffle and area hold-out checks run automatically in [`tests/test_audit
 - The rebuild has 20 of the original 21 features, because one Landsat thermal band was not archived. It gives 0.951 on average where the notebook reported 0.954. With the fault left in, the rebuilt submission scores −0.36, not 0.185, so it reproduces the failure but not its exact size.
 - Large hold-out areas leave few blocks to shuffle, so scores beyond 200 m are averages of six splits with a visible range.
 - True values come from the public results of the July 2021 temperature campaign ([OSF](https://osf.io/j6eqr/)). No licence is stated, so the code downloads them and this repository does not include them.
-- All readings come from one afternoon, 24 July 2021, in parts of Manhattan and the Bronx.
+- All readings come from one afternoon, July 24, 2021, in parts of Manhattan and the Bronx.

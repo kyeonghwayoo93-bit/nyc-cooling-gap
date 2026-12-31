@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 
-from nyc_cooling import database, download, gap
+from nyc_cooling import database, download, gap, options, workbook
 from nyc_cooling.audit import run as audit
 
 
@@ -16,21 +16,23 @@ def main() -> None:
     step.add_argument("--part", choices=(*audit.PARTS, "summary"), help="run one part only")
     steps.add_parser("data", help="step 2: download public data, build and check the database")
     steps.add_parser("gap", help="step 3: when protection ends and who is missed")
-    options = parser.parse_args()
-    if options.step == "all":
-        audit.run()
+    steps.add_parser("options", help="step 4: cost per death avoided, chart and Excel model")
+    chosen = parser.parse_args()
+    if chosen.step in ("all", "audit"):
+        if chosen.step == "audit" and chosen.part == "summary":
+            audit.summarise()
+        else:
+            audit.run(getattr(chosen, "part", None))
+    if chosen.step in ("all", "data"):
         download.run()
         database.run()
+    if chosen.step in ("all", "gap"):
         gap.run()
-    elif options.step == "data":
-        download.run()
-        database.run()
-    elif options.step == "gap":
-        gap.run()
-    elif options.part == "summary":
-        audit.summarise()
-    else:
-        audit.run(options.part)
+    if chosen.step in ("all", "options"):
+        options.run()
+        workbook.build(options.facts())
+        print("Excel model written. Its values appear once Excel opens it, or after "
+              "scripts/recalculate_workbook.ps1.")
 
 
 if __name__ == "__main__":

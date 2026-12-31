@@ -1,0 +1,16 @@
+option,scenario,units,protected_summers,cost,deaths_avoided,cost_per_death
+A. Stay at the 2026 level,Cautious,31560,54209.337,26826000,0.2102,127635518.9964
+A. Stay at the 2026 level,Central,31560,54209.337,25248000,3.0149,8374358.0964
+A. Stay at the 2026 level,Favorable,31560,54209.337,23449080,24.0417,975348.3484
+"B. Fund 2024 demand, open to August 31",Cautious,63675,84302.2294,54123750,0.3269,165591692.0658
+"B. Fund 2024 demand, open to August 31",Central,63675,84302.2294,50940000,4.6886,10864719.6176
+"B. Fund 2024 demand, open to August 31",Favorable,63675,84302.2294,47310525,37.3879,1265396.8475
+"C. B, but found from records and in place by June 1",Cautious,63675,121651.1099,63675000,0.5653,112641941.5602
+"C. B, but found from records and in place by June 1",Central,63675,121651.1099,55715625,8.9011,6259419.1408
+"C. B, but found from records and in place by June 1",Favorable,63675,121651.1099,49857525,76.3333,653155.9298
+"D. C, with 2029 units moved up to 2028",Cautious,63675,142876.1099,63675000,0.6639,95908386.7996
+"D. C, with 2029 units moved up to 2028",Central,63675,142876.1099,55715625,10.4541,5329549.4003
+"D. C, with 2029 units moved up to 2028",Favorable,63675,142876.1099,49857525,89.6515,556126.1701
+"E. D, plus a $300 summer bill credit",Cautious,63675,142876.1099,108247500,0.9484,114130980.2915
+"E. D, plus a $300 summer bill credit",Central,63675,142876.1099,100288125,12.1559,8250142.4717
+"E. D, plus a $300 summer bill credit",Favorable,63675,142876.1099,94430025,94.37,1000636.4685

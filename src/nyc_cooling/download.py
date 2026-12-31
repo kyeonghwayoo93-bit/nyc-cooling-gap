@@ -8,7 +8,7 @@ import urllib.request
 from nyc_cooling import config
 
 # City health data is published in a Git repository, so one commit pins every file.
-CITY_COMMIT = "19d060f979f099c8663b950b44b70ac29fe50394"  # 16 December 2026
+CITY_COMMIT = "19d060f979f099c8663b950b44b70ac29fe50394"  # December 16, 2026
 CITY = f"https://raw.githubusercontent.com/nychealth/EHDP-data/{CITY_COMMIT}/key-topics"
 CENSUS = "https://www2.census.gov/programs-surveys"
 FILES = {

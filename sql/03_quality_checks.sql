@@ -3,7 +3,7 @@
 -- check: one row per day
 select day from stg_ed_daily group by day having count(*) > 1;
 
--- check: at most two days missing in June to August (known: 15 and 18 August 2025)
+-- check: at most two days missing in June to August (known: August 15 and 18, 2025)
 select summer, count(*) from stg_ed_daily where month(day) between 6 and 8 group by summer having count(*) < 90;
 
 -- check: visits and temperatures are plausible

@@ -23,7 +23,7 @@
 | Aided homes that limit use because of cost | 14% of adults citywide | Below 5% | Shows who should get the bill credit | Phone survey in August |
 | Opt-in under the 2030 law | City expects 48% | Track monthly from March 2028 | Each 10 points is about 25,700 homes | HPD |
 
-Emergency visits by district are not used as a target. With about eight a year per district, chance would decide the result.
+Emergency visits by district are not used as a target. With about eight a year per district (city statistics, 2018 to 2022), chance would decide the result.
 
 ## How to learn whether it works
 

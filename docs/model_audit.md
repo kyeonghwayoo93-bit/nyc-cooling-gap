@@ -25,7 +25,7 @@ The simplest benchmark shows what that means: **copying the nearest reading, wit
 
 ## Fault 2: a "distance" that was a row number
 
-A feature meant to measure metres to the nearest green area was computed on a column of the table instead of a map. No row met its condition, so it returned the row number times ten. In training it ran up to 112,280; in the submission file, which starts counting again, up to 10,400. The three features built this way carried 39% of the model's importance.
+A feature meant to measure metres to the nearest green area was computed on a column of the table instead of a map. No row met its condition, so it returned the row number times ten. In training it ran up to 112,280; in the submission file, which starts counting again, up to 10,400. The three features built this way carried 39% of the importance in the rebuilt model and 61% in the chart of our original notebook.
 
 It passed our test because row number is a good stand-in for location: used alone, it scores 0.96. It failed on the submission because the numbers no longer pointed to the same places.
 

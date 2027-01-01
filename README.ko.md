@@ -58,6 +58,7 @@
 | 보고 싶은 내용 | 자료 |
 |---|---|
 | 2쪽으로 정리한 의사결정 | [요약 보고서](brief/executive_brief.pdf) |
+| 프로젝트 전체 내용 | [전체 보고서(PDF, 영어, 54쪽)](report/full_project_report.pdf) |
 | 선택지, 손익분기점, 다음 단계 | [비용 분석](docs/business_case.md), 수식이 살아 있는 [Excel 모델](model/bridge_business_case.xlsx) |
 | 가정별 출처와 계산 | [가정과 근거](docs/assumptions.md) |
 | 발견별 근거와 반증 조건 | [분석 결과](docs/findings.md) |

@@ -54,6 +54,7 @@ With the second fault fixed, the score on the submission points rises to 0.91. A
 | To see | Open |
 |---|---|
 | The decision on two pages | [Executive brief](brief/executive_brief.pdf) |
+| The whole project in one document | [Full report, 54 pages (PDF)](report/full_project_report.pdf) |
 | Options, break-even points and next steps | [Business case](docs/business_case.md) and [Excel model](model/bridge_business_case.xlsx) with live formulas |
 | Where each assumption comes from | [Assumptions and evidence](docs/assumptions.md) |
 | Evidence, and what would prove each finding wrong | [Findings](docs/findings.md) |
